@@ -1,0 +1,65 @@
+<!--index.wxml-->
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+    <!-- 登录状态提示 -->
+    <view class="login-status">
+      <text class="status-text {{isLoggedIn ? 'logged-in' : 'not-logged'}}">
+        {{isLoggedIn ? '已登录' : '未登录'}}
+      </text>
+    </view>
+
+    <view class="userinfo">
+      <!-- 未完善用户信息时显示编辑界面 -->
+      <block wx:if="{{isLoggedIn && !hasUserInfo && canIUseNicknameComp}}">
+        <button class="avatar-wrapper" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+          <image class="avatar" src="{{userInfo.avatarUrl}}"></image>
+        </button>
+        <view class="nickname-wrapper">
+          <text class="nickname-label">昵称</text>
+          <input type="nickname" class="nickname-input" placeholder="请输入昵称" bind:change="onInputChange" />
+        </view>
+        <button class="confirm-btn" bindtap="confirmUserInfo" loading="{{loading}}" disabled="{{loading}}">
+          确认
+        </button>
+      </block>
+
+      <!-- 已有用户信息时显示 -->
+      <block wx:elif="{{isLoggedIn && hasUserInfo}}">
+        <image bindtap="bindViewTap" class="userinfo-avatar" src="{{userInfo.avatarUrl}}" mode="cover"></image>
+        <text class="userinfo-nickname">{{userInfo.nickName}}</text>
+        <button class="logout-btn" size="mini" bindtap="handleLogout">退出登录</button>
+      </block>
+
+      <!-- 未登录状态 -->
+      <block wx:else>
+        <view class="login-tip">
+          <text>正在登录中...</text>
+        </view>
+      </block>
+    </view>
+
+    <view class="usermotto">
+      <text class="user-motto">{{motto}}</text>
+    </view>
+
+    <!-- 功能入口 -->
+    <view class="feature-list" wx:if="{{isLoggedIn}}">
+      <view class="feature-item">
+        <text class="feature-icon">📝</text>
+        <text class="feature-text">我的简历</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">📋</text>
+        <text class="feature-text">简历模板</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">🌐</text>
+        <text class="feature-text">简历广场</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">⚙️</text>
+        <text class="feature-text">设置</text>
+      </view>
+    </view>
+  </view>
+</scroll-view>

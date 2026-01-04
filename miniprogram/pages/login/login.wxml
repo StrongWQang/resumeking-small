@@ -1,0 +1,92 @@
+<!--login.wxml-->
+<view class="login-container">
+  <!-- 主登录页面 -->
+  <block wx:if="{{!showAccountForm}}">
+    <!-- 头部 -->
+    <view class="header">
+      <image class="logo" src="/images/logo.png" mode="aspectFit"></image>
+    </view>
+
+    <!-- 登录区域 -->
+    <view class="login-section">
+      <!-- 微信一键登录（主按钮） -->
+      <button 
+        class="main-btn wx-btn" 
+        bindtap="wxLogin"
+        loading="{{loading && loginType === 'wx'}}"
+        disabled="{{loading}}">
+        微信一键登录
+      </button>
+
+      <!-- 账号登录按钮 -->
+      <button 
+        class="secondary-btn" 
+        bindtap="toggleAccountLogin">
+        账号密码登录
+      </button>
+
+      <!-- 协议 -->
+      <view class="agreement">
+        <text class="agreement-text">登录即代表同意</text>
+        <text class="link" bindtap="goToAgreement">用户服务协议</text>
+        <text class="agreement-text">、</text>
+        <text class="link" bindtap="goToPrivacy">隐私政策</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 账号密码登录页面 -->
+  <block wx:if="{{showAccountForm}}">
+    <!-- 头部 -->
+    <view class="header-small">
+      <image class="logo-small" src="/images/logo.png" mode="aspectFit"></image>
+    </view>
+
+    <!-- 表单区域 -->
+    <view class="form-section">
+      <!-- 手机号输入 -->
+      <view class="form-item">
+        <text class="form-prefix">+86</text>
+        <text class="form-arrow">›</text>
+        <input 
+          class="form-input" 
+          type="number" 
+          maxlength="11"
+          placeholder="请输入手机号" 
+          value="{{phone}}"
+          bindinput="onPhoneInput"
+        />
+      </view>
+      <view class="form-divider"></view>
+
+      <!-- 密码输入 -->
+      <view class="form-item">
+        <input 
+          class="form-input full" 
+          type="{{showPassword ? 'text' : 'password'}}" 
+          placeholder="请输入密码" 
+          value="{{password}}"
+          bindinput="onPasswordInput"
+        />
+        <text class="toggle-pwd" bindtap="togglePasswordVisibility">
+          {{showPassword ? '隐藏' : '显示'}}
+        </text>
+      </view>
+      <view class="form-divider"></view>
+
+      <!-- 登录按钮 -->
+      <button 
+        class="submit-btn" 
+        bindtap="phoneLogin"
+        loading="{{loading && loginType === 'phone'}}"
+        disabled="{{loading || !phone || !password}}">
+        登录
+      </button>
+
+      <!-- 返回 -->
+      <view class="back-link" bindtap="toggleAccountLogin">
+        ‹ 返回其他登录方式
+      </view>
+    </view>
+  </block>
+</view>

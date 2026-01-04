@@ -1,0 +1,50 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/scan-login/scan-login",
+    "pages/square/square",
+    "pages/resume-detail/resume-detail",
+    "pages/my-resume/my-resume",
+    "pages/profile/profile",
+    "pages/edit-profile/edit-profile",
+    "pages/follow-list/follow-list",
+    "pages/message-center/message-center",
+    "pages/hot-posts/hot-posts",
+    "pages/index/index",
+    "pages/logs/logs"
+  ],
+  "window": {
+    "navigationBarTitleText": "简历王",
+    "navigationBarBackgroundColor": "#44a32d",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#44a32d",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/square/square",
+        "text": "模板库",
+        "iconPath": "images/tab-square.png",
+        "selectedIconPath": "images/tab-square-active.png"
+      },
+      {
+        "pagePath": "pages/my-resume/my-resume",
+        "text": "我的简历",
+        "iconPath": "images/tab-resume.png",
+        "selectedIconPath": "images/tab-resume-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "个人中心",
+        "iconPath": "images/tab-profile.png",
+        "selectedIconPath": "images/tab-profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "lazyCodeLoading": "requiredComponents"
+}

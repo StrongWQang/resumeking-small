@@ -1,0 +1,40 @@
+<!--hot-posts.wxml-->
+<view class="hot-posts-container">
+  <!-- 头部背景 -->
+  <view class="header-bg">
+    <text class="header-title">热门模板</text>
+    <text class="header-icon">⭐</text>
+  </view>
+
+  <!-- 热门模板列表 -->
+  <view class="hot-list">
+    <!-- 加载中 -->
+    <view class="loading-tip" wx:if="{{loading && hotList.length === 0}}">
+      <text>加载中...</text>
+    </view>
+
+    <!-- 热门模板项 -->
+    <view 
+      class="hot-item" 
+      wx:for="{{hotList}}" 
+      wx:key="postId"
+      data-post-id="{{item.postId}}"
+      bindtap="onPostTap"
+    >
+      <view class="rank-badge rank-{{item.rank <= 3 ? item.rank : 'normal'}}">
+        <text>{{item.rank}}</text>
+      </view>
+      <view class="post-content">
+        <text class="post-title">{{item.title}}</text>
+      </view>
+      <view class="heat-score">
+        <text>{{item.heatScore}}</text>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-tip" wx:if="{{!loading && hotList.length === 0}}">
+      <text>暂无热门模板</text>
+    </view>
+  </view>
+</view>

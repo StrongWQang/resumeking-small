@@ -1,0 +1,107 @@
+<!--my-resume.wxml-->
+<view class="my-resume-container">
+  <!-- 简历列表 -->
+  <scroll-view class="resume-scroll" scroll-y refresher-enabled refresher-triggered="{{loading}}" bindrefresherrefresh="onPullDownRefresh">
+    <!-- 加载中 -->
+    <view class="loading-tip" wx:if="{{loading && resumes.length === 0}}">
+      <text>加载中...</text>
+    </view>
+
+    <!-- 简历卡片列表 -->
+    <view class="resume-list">
+      <view 
+        class="resume-card" 
+        wx:for="{{resumes}}" 
+        wx:key="id"
+      >
+        <!-- 简历预览图 -->
+        <view 
+          class="resume-preview" 
+          bindtap="onResumeTap" 
+          data-image="{{item.previewImage}}"
+        >
+          <image 
+            class="preview-image" 
+            src="{{item.previewImage}}" 
+            mode="aspectFill"
+            wx:if="{{item.previewImage}}"
+          ></image>
+          <text class="preview-placeholder" wx:else>暂无预览</text>
+        </view>
+
+        <!-- 底部信息栏 -->
+        <view class="resume-footer">
+          <view class="footer-left">
+            <text class="resume-name">{{item.name}}</text>
+            <text class="resume-time">{{item.updateTime || item.createTime}}</text>
+          </view>
+          <view class="footer-right">
+            <view class="action-btn export-btn" catchtap="onExport" data-id="{{item.id}}" data-image="{{item.previewImage}}" data-name="{{item.name}}">
+              <text>导出PDF</text>
+            </view>
+            <view class="action-btn delete-btn" catchtap="onDelete" data-id="{{item.id}}">
+              <text>删除</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && resumes.length === 0}}">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无简历</text>
+      <text class="empty-hint">在PC端创建简历后可在此查看</text>
+    </view>
+  </scroll-view>
+
+  <!-- 全屏预览弹窗 -->
+  <view class="preview-modal" wx:if="{{showPreview}}" bindtap="onClosePreview">
+    <image 
+      class="full-preview-image" 
+      src="{{previewImage}}" 
+      mode="aspectFit"
+    ></image>
+    <view class="close-hint">
+      <text>点击任意位置关闭</text>
+    </view>
+  </view>
+
+  <!-- 导出PDF弹窗 -->
+  <view class="export-modal" wx:if="{{showExportModal}}" bindtap="onCloseExportModal">
+    <view class="export-modal-content" catchtap="preventClose">
+      <view class="export-modal-header">
+        <text class="export-modal-title">导出PDF</text>
+        <view class="export-modal-close" bindtap="onCloseExportModal">
+          <text>✕</text>
+        </view>
+      </view>
+      
+      <view class="export-modal-body">
+        <text class="export-label">请输入文件名</text>
+        <view class="export-input-wrapper">
+          <input 
+            class="export-input" 
+            type="text" 
+            placeholder="请输入PDF文件名" 
+            value="{{exportFileName}}"
+            bindinput="onFileNameInput"
+            maxlength="50"
+            focus="{{showExportModal}}"
+          />
+          <text class="export-suffix">.pdf</text>
+        </view>
+        <text class="export-hint">文件名不能包含特殊字符</text>
+      </view>
+      
+      <view class="export-modal-footer">
+        <view class="export-btn-cancel" bindtap="onCloseExportModal">
+          <text>取消</text>
+        </view>
+        <view class="export-btn-confirm" bindtap="onConfirmExport">
+          <text>确认导出</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

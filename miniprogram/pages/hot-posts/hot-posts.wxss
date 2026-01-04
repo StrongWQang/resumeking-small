@@ -1,0 +1,110 @@
+/* hot-posts.wxss */
+.hot-posts-container {
+  min-height: 100vh;
+  background-color: #fff;
+}
+
+/* 头部背景 */
+.header-bg {
+  height: 200rpx;
+  background: linear-gradient(135deg, #ff9a56 0%, #ff6b35 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40rpx;
+  padding-top: 20rpx;
+}
+
+.header-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+.header-icon {
+  font-size: 80rpx;
+  line-height: 1;
+}
+
+/* 热帖列表 */
+.hot-list {
+  padding: 20rpx 32rpx;
+}
+
+.hot-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.hot-item:last-child {
+  border-bottom: none;
+}
+
+/* 排名徽章 */
+.rank-badge {
+  width: 44rpx;
+  height: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.rank-badge text {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #999;
+}
+
+.rank-badge.rank-1 text {
+  color: #ff4d4f;
+  font-size: 32rpx;
+}
+
+.rank-badge.rank-2 text {
+  color: #ff7a45;
+  font-size: 30rpx;
+}
+
+.rank-badge.rank-3 text {
+  color: #ffa940;
+  font-size: 30rpx;
+}
+
+/* 帖子内容 */
+.post-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.post-title {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 热度分数 */
+.heat-score {
+  margin-left: 20rpx;
+  flex-shrink: 0;
+}
+
+.heat-score text {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 加载和空状态 */
+.loading-tip,
+.empty-tip {
+  display: flex;
+  justify-content: center;
+  padding: 60rpx;
+  color: #999;
+}

@@ -1,0 +1,74 @@
+<!--message-center.wxml-->
+<view class="message-center-container">
+  <!-- 内容区域 -->
+  <view class="content-area">
+    <!-- 加载中 -->
+    <view class="loading-state" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+
+    <!-- 系统通知 -->
+    <view wx:else class="notification-list">
+      <view wx:if="{{systemNotifications.length === 0}}" class="empty-state">
+        <text class="empty-icon">📢</text>
+        <text class="empty-text">暂无系统通知</text>
+      </view>
+
+      <!-- 按日期分组显示 -->
+      <view wx:for="{{groupedNotifications}}" wx:key="dateKey" class="date-group">
+        <!-- 日期标题 -->
+        <view class="date-header">
+          <text class="date-text">{{item.dateTime}}</text>
+        </view>
+
+        <!-- 该日期的通知列表 -->
+        <view class="notifications-of-date">
+          <view 
+            wx:for="{{item.notifications}}" 
+            wx:for-item="notification"
+            wx:key="id" 
+            class="notification-item {{notification.isUnread ? 'unread' : ''}}"
+            bindtap="onNotificationTap"
+            data-id="{{notification.id}}"
+          >
+            <!-- 通知内容 -->
+            <view class="notification-content">
+              <!-- Statement（主标题） -->
+              <view class="content-line" wx:if="{{notification.statement}}">
+                <text class="line-icon">📢</text>
+                <text class="line-text">{{notification.statement}}</text>
+              </view>
+              
+              <!-- Title（副标题） -->
+              <view class="content-line" wx:if="{{notification.title}}">
+                <text class="line-icon">🚀</text>
+                <text class="line-text">【{{notification.title}}】</text>
+              </view>
+              
+              <!-- Detail（详情） -->
+              <view class="content-line" wx:if="{{notification.detail}}">
+                <view class="detail-content" wx:if="{{notification.isUrl}}">
+                  <text class="line-icon">🔥</text>
+                  <view class="detail-wrapper">
+                    <view class="detail-label-row">
+                      <text class="detail-label-icon">👉</text>
+                      <text class="detail-label">专属投递通道</text>
+                    </view>
+                    <text class="detail-link" catchtap="onLinkTap" data-url="{{notification.detail}}">{{notification.detail}}</text>
+                  </view>
+                </view>
+                <view class="detail-content" wx:else>
+                  <text class="line-icon">📝</text>
+                  <text class="line-text">{{notification.detail}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 日期组之间的分隔线 -->
+        <view class="date-divider" wx:if="{{index < groupedNotifications.length - 1}}"></view>
+      </view>
+    </view>
+  </view>
+</view>

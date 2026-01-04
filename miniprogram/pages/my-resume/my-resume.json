@@ -1,0 +1,7 @@
+{
+  "usingComponents": {},
+  "navigationBarTitleText": "我的简历",
+  "navigationBarBackgroundColor": "#44a32d",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true
+}

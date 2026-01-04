@@ -1,0 +1,228 @@
+<!--profile.wxml-->
+<view class="profile-container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view class="user-info" bindtap="onEditProfile">
+      <image class="user-avatar" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+      <view class="user-detail">
+        <view class="user-name-row">
+          <text class="user-name">{{userInfo.nickName}}</text>
+          <!-- 用户等级徽章 -->
+          <view class="level-badge" wx:if="{{userInfo.userLevel}}">
+            <text class="level-text">Lv.{{userInfo.userLevel}}</text>
+          </view>
+        </view>
+        <view class="user-tags">
+          <text class="tag tag-school" wx:if="{{userInfo.school}}">{{userInfo.school}}</text>
+          <text class="tag tag-major" wx:if="{{userInfo.major}}">{{userInfo.major}}</text>
+          <text class="tag tag-position" wx:if="{{userInfo.position}}">{{userInfo.position}}</text>
+        </view>
+        <text class="user-desc" wx:if="{{!userInfo.school && !userInfo.major && !userInfo.position}}">点击编辑个人资料</text>
+      </view>
+      <text class="edit-icon">›</text>
+    </view>
+
+    <!-- 简介 -->
+    <view class="user-bio" wx:if="{{userInfo.bio}}">
+      <text>{{userInfo.bio}}</text>
+    </view>
+
+    <!-- 统计数据 -->
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-value">{{stats.collectCount || 0}}</text>
+        <text class="stat-label">收藏</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.postCount || 0}}</text>
+        <text class="stat-label">模板</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.viewCount || 0}}</text>
+        <text class="stat-label">浏览</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Tab 导航 -->
+  <view class="tab-nav">
+    <view 
+      class="tab-item {{activeTab === 'posts' ? 'active' : ''}}" 
+      data-tab="posts"
+      bindtap="onTabChange"
+    >
+      <text>我的模板({{stats.postCount || 0}})</text>
+    </view>
+    <view 
+      class="tab-item {{activeTab === 'collections' ? 'active' : ''}}" 
+      data-tab="collections"
+      bindtap="onTabChange"
+    >
+      <text>收藏({{stats.collectCount || 0}})</text>
+    </view>
+  </view>
+
+  <!-- 内容区域 -->
+  <view class="content-area">
+    <!-- 加载中 -->
+    <view class="loading-state" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+
+    <!-- 我的发布 - 使用简历广场相同的卡片样式 -->
+    <view class="resume-grid" wx:elif="{{activeTab === 'posts'}}">
+      <view wx:if="{{myPosts.length === 0}}" class="empty-state full-width">
+        <text class="empty-icon">📝</text>
+        <text class="empty-text">暂无模板</text>
+        <text class="empty-hint">去模板库分享你的简历模板吧</text>
+      </view>
+      <view 
+        wx:for="{{myPosts}}" 
+        wx:key="id" 
+        class="resume-card"
+        data-id="{{item.id}}"
+        bindtap="onPostTap"
+      >
+        <!-- 简历预览区域 -->
+        <view class="preview-area">
+          <image wx:if="{{item.thumbnail}}" class="preview-image" src="{{item.thumbnail}}" mode="aspectFill"></image>
+          <text wx:else class="preview-text">暂无预览</text>
+          <view class="pinned-badge" wx:if="{{item.isPinned === 1}}">置顶</view>
+        </view>
+        <!-- 简历信息区域 -->
+        <view class="resume-info">
+          <view class="user-row">
+            <view class="user-left">
+              <image class="user-avatar-small" src="{{item.userAvatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+            </view>
+            <view class="user-detail-small">
+              <text class="user-nickname">{{item.userNickname}}</text>
+              <text class="user-school">{{item.userSchool}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 我的收藏 - 使用简历广场相同的卡片样式 -->
+    <view class="resume-grid" wx:elif="{{activeTab === 'collections'}}">
+      <view wx:if="{{myCollections.length === 0}}" class="empty-state full-width">
+        <text class="empty-icon">⭐</text>
+        <text class="empty-text">暂无收藏</text>
+        <text class="empty-hint">去模板库收藏喜欢的模板吧</text>
+      </view>
+      <view 
+        wx:for="{{myCollections}}" 
+        wx:key="id" 
+        class="resume-card"
+        data-id="{{item.id}}"
+        bindtap="onPostTap"
+      >
+        <!-- 简历预览区域 -->
+        <view class="preview-area">
+          <image wx:if="{{item.thumbnail}}" class="preview-image" src="{{item.thumbnail}}" mode="aspectFill"></image>
+          <text wx:else class="preview-text">暂无预览</text>
+        </view>
+        <!-- 简历信息区域 -->
+        <view class="resume-info">
+          <view class="user-row">
+            <view class="user-left">
+              <image class="user-avatar-small" src="{{item.userAvatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+            </view>
+            <view class="user-detail-small">
+              <text class="user-nickname">{{item.userNickname}}</text>
+              <text class="user-school">{{item.userSchool}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view 
+      class="menu-item" 
+      wx:for="{{menuItems}}" 
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onMenuTap"
+    >
+      <view class="menu-left">
+        <view class="menu-icon-wrapper">
+          <text class="menu-icon">{{item.icon}}</text>
+        </view>
+        <text class="menu-title">{{item.title}}</text>
+        <view class="menu-badge" wx:if="{{item.badge > 0}}">
+          {{item.badge > 99 ? '99+' : item.badge}}
+        </view>
+      </view>
+      <view class="menu-right">
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section">
+    <button class="logout-btn" bindtap="onLogout">退出登录</button>
+  </view>
+</view>
+
+<!-- 反馈弹窗 -->
+<view class="feedback-modal" wx:if="{{feedbackVisible}}" catchtouchmove="true">
+  <view class="feedback-mask" bindtap="closeFeedbackModal"></view>
+  <view class="feedback-content">
+    <view class="feedback-header">
+      <text class="feedback-title">意见反馈</text>
+      <text class="feedback-close" bindtap="closeFeedbackModal">×</text>
+    </view>
+    
+    <view class="feedback-body">
+      <view class="feedback-hint">
+        <text>今日剩余 {{feedbackRemaining}}/3 次</text>
+      </view>
+      
+      <textarea 
+        class="feedback-textarea" 
+        placeholder="请输入您的建议或反馈（最多1000字）..."
+        value="{{feedbackContent}}"
+        bindinput="onFeedbackInput"
+        maxlength="1000"
+        disabled="{{feedbackSubmitting || feedbackRemaining <= 0}}"
+      ></textarea>
+      
+      <view class="feedback-counter">
+        <text>{{feedbackContent.length || 0}}/1000</text>
+      </view>
+
+      <!-- 图片上传区域 -->
+      <view class="feedback-images">
+        <view class="image-list">
+          <view wx:for="{{feedbackImages}}" wx:key="index" class="image-item">
+            <image src="{{item}}" mode="aspectFill"></image>
+            <view class="image-remove" data-index="{{index}}" bindtap="removeFeedbackImage">×</view>
+          </view>
+          <view wx:if="{{feedbackImages.length < 3}}" class="image-add" bindtap="chooseFeedbackImage">
+            <text class="add-icon">+</text>
+            <text class="add-text">上传图片</text>
+          </view>
+        </view>
+        <view class="image-tip">
+          <text>最多上传3张图片</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="feedback-footer">
+      <button class="feedback-cancel" bindtap="closeFeedbackModal" disabled="{{feedbackSubmitting}}">取消</button>
+      <button 
+        class="feedback-submit" 
+        bindtap="submitFeedback" 
+        disabled="{{feedbackSubmitting || feedbackRemaining <= 0 || !feedbackContent}}"
+      >
+        {{feedbackSubmitting ? '提交中...' : '提交反馈'}}
+      </button>
+    </view>
+  </view>
+</view>

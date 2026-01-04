@@ -1,0 +1,59 @@
+<!--resume-detail.wxml-->
+<view class="detail-container">
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 详情内容 -->
+  <scroll-view class="detail-scroll" scroll-y wx:else>
+    <!-- 简历预览图 -->
+    <view class="preview-section" wx:if="{{postDetail.thumbnail}}">
+      <image class="preview-image" src="{{postDetail.thumbnail}}" mode="widthFix"></image>
+    </view>
+
+    <!-- 模板信息 -->
+    <view class="post-info-section">
+      <!-- 标题 -->
+      <view class="post-title">{{postDetail.title}}</view>
+
+      <!-- 用户信息 -->
+      <view class="user-info-section">
+        <image class="user-avatar" src="{{postDetail.userAvatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+        <view class="user-detail">
+          <text class="user-nickname">{{postDetail.userNickname || '用户'}}</text>
+          <view class="user-tags-row">
+            <text class="user-tag" wx:if="{{postDetail.userSchool}}">{{postDetail.userSchool}}</text>
+            <text class="user-tag" wx:if="{{postDetail.userMajor}}">{{postDetail.userMajor}}</text>
+            <text class="user-tag user-tag-last" wx:if="{{postDetail.userPosition}}">{{postDetail.userPosition}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 描述（富文本） -->
+      <view class="description-section" wx:if="{{postDetail.description}}">
+        <rich-text nodes="{{postDetail.description}}"></rich-text>
+      </view>
+    </view>
+
+    <!-- 底部间距 -->
+    <view class="bottom-space"></view>
+  </scroll-view>
+
+  <!-- 底部操作栏 -->
+  <view class="action-bar" wx:if="{{!loading}}">
+    <view class="action-btn {{isLiked ? 'liked' : ''}}" bindtap="onLikeTap">
+      <text class="action-icon-heart">{{isLiked ? '♥' : '♡'}}</text>
+      <text class="action-count">{{likeCount}}</text>
+    </view>
+    <view class="action-btn {{isCollected ? 'collected' : ''}}" bindtap="onCollectTap">
+      <text class="action-icon-star">{{isCollected ? '★' : '☆'}}</text>
+      <text class="action-count">{{collectCount}}</text>
+    </view>
+    <view class="action-btn" bindtap="onShareTap">
+      <text class="action-icon-share">⇗</text>
+      <text class="action-text">分享</text>
+    </view>
+  </view>
+</view>
+
